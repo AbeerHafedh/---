@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شايني - متجر الشاي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" >
+    <link rel="stylesheet" href="style.css" >
+
+    
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <div class="user-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>العراق , بغـداد</span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="notification">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="search-container">
+                <input type="text" placeholder="ابحث عن شاي...">
+                <button>
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <h2 class="section-title">أنواع الشاي</h2>
+    <div class="categories">
+        <div class="category-btn active">
+            <i class="fas fa-leaf"></i>
+            <span>شاي أخضر</span>
+        </div>
+        <div class="category-btn">
+            <i class="fas fa-mug-hot"></i>
+            <span>شاي أسود</span>
+        </div>
+        <div class="category-btn">
+            <i class="fas fa-spa"></i>
+            <span>شاي أعشاب</span>
+        </div>
+        <div class="category-btn">
+            <i class="fas fa-blender"></i>
+            <span>شاي متبل</span>
+        </div>
+    </div>
+
+    <h2 class="section-title">أشهر منتجاتنا</h2>
+    <div class="products">
+
+        <div class="product-card">
+            <div class="tea-tag">الأكثر مبيعاً</div>
+            <div class="product-image">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <h3 class="product-name">شاي أخضر ياباني</h3>
+            <div class="product-type">نوع: ماتشا</div>
+            <div class="product-rating">
+                <i class="fas fa-star"></i>
+                <span>4.8</span>
+            </div>
+            <p class="product-volume">الوزن: 100 جرام</p>
+            <div class="product-footer">
+                <div class="product-price">$18.90</div>
+                <button class="add-to-cart">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="tea-tag">جديد</div>
+            <div class="product-image">
+                <i class="fas fa-mug-hot"></i>
+            </div>
+            <h3 class="product-name">شاي أسود سيلون</h3>
+            <div class="product-type">نوع: دارجيلنغ</div>
+            <div class="product-rating">
+                <i class="fas fa-star"></i>
+                <span>4.6</span>
+            </div>
+            <p class="product-volume">الوزن: 150 جرام</p>
+            <div class="product-footer">
+                <div class="product-price">$22.50</div>
+                <button class="add-to-cart">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <i class="fas fa-spa"></i>
+            </div>
+            <h3 class="product-name">شاي البابونج</h3>
+            <div class="product-type">نوع: أعشاب</div>
+            <div class="product-rating">
+                <i class="fas fa-star"></i>
+                <span>4.9</span>
+            </div>
+            <p class="product-volume">الوزن: 80 جرام</p>
+            <div class="product-footer">
+                <div class="product-price">$15.75</div>
+                <button class="add-to-cart">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="tea-tag">مميز</div>
+            <div class="product-image">
+                <i class="fas fa-blender"></i>
+            </div>
+            <h3 class="product-name">شاي القرفة</h3>
+            <div class="product-type">نوع: متبل</div>
+            <div class="product-rating">
+                <i class="fas fa-star"></i>
+                <span>4.7</span>
+            </div>
+            <p class="product-volume">الوزن: 120 جرام</p>
+            <div class="product-footer">
+                <div class="product-price">$19.99</div>
+                <button class="add-to-cart">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-heart"></i>
+            <span>المفضلة</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>طلباتي</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>حسابي</span>
+        </a>
+    </nav>
+
+    <script>
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('.product-name').textContent;
+                
+                
+                this.style.transform = 'scale(0.9) rotate(-90deg)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1) rotate(0deg)';
+                }, 200);
+                
+                alert(`تم إضافة ${productName} إلى السلة`);
+            });
+        });
+
+        
+        document.querySelector('.search-container button').addEventListener('click', function() {
+            const searchInput = document.querySelector('.search-container input');
+            if(searchInput.value.trim()) {
+                alert(`جاري البحث عن: "${searchInput.value}"`);
+            }
+        });
+    </script>
+</body>
+</html>
